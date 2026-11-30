@@ -1,5 +1,6 @@
 import cho7Main from "@/assets/projects/cho7-main.png?webp";
 import mr90Main from "@/assets/projects/mr90-main.png?webp";
+import jhPmuMain from "@/assets/projects/jh-pmu-main.jpg?webp";
 import matchpointMain from "@/assets/projects/matchpoint-main.png?webp";
 import Risk_Dash_main from "@/assets/projects/Risk_Dash_main.webp";
 import NordicPaws_main from "@/assets/projects/NordicPaws_main.webp";
@@ -482,6 +483,22 @@ export const projects: Project[] = [
       { label: "Type", value: "Mobile app" },
     ],
     tagline: "UX concept | Interaction design | Behavioural insight",
+    gallery: [],
+  },
+  {
+    id: "jh-pmu-academy",
+    title: "JH PMU Academy",
+    subtitle: "Conceptual and detailed interior design of a beauty salon and academy",
+    category: "Interior design",
+    collection: "interior",
+    project: "2026",
+    image: jhPmuMain,
+    seoDescription:
+      "Beauty salon and PMU academy in one space: seven zones linked by subtle signage, a glass wall around the studio, natural light and warm backlighting.",
+    info: [
+      { label: "Project", value: "2026" },
+      { label: "Type", value: "Commercial project / beauty salon" },
+    ],
     gallery: [],
   },
   {

@@ -50,6 +50,22 @@ import mr90Light2 from "@/assets/projects/mr90-light-2.jpg?webp";
 import mr90Bathroom1 from "@/assets/projects/mr90-bathroom-1.jpg?webp";
 import mr90Bathroom2 from "@/assets/projects/mr90-bathroom-2.jpg?webp";
 import mr90Video from "@/assets/projects/mr90-video.mp4";
+
+import jhPmuFloorplan from "@/assets/projects/jh-pmu-floorplan.png?webp";
+import jhPmuMoodboard from "@/assets/projects/jh-pmu-moodboard.png?webp";
+import jhPmuRender1 from "@/assets/projects/jh-pmu-render-1.jpg?webp";
+import jhPmuRender2 from "@/assets/projects/jh-pmu-render-2.jpg?webp";
+import jhPmuReception1 from "@/assets/projects/jh-pmu-reception-1.jpg?webp";
+import jhPmuReception2 from "@/assets/projects/jh-pmu-reception-2.jpg?webp";
+import jhPmuAcademy1 from "@/assets/projects/jh-pmu-academy-1.jpg?webp";
+import jhPmuAcademy2 from "@/assets/projects/jh-pmu-academy-2.jpg?webp";
+import jhPmuStudio1 from "@/assets/projects/jh-pmu-studio-1.jpg?webp";
+import jhPmuStudio2 from "@/assets/projects/jh-pmu-studio-2.jpg?webp";
+import jhPmuDetails1 from "@/assets/projects/jh-pmu-details-1.jpg?webp";
+import jhPmuDetails2 from "@/assets/projects/jh-pmu-details-2.jpg?webp";
+import jhPmuLight1 from "@/assets/projects/jh-pmu-light-1.jpg?webp";
+import jhPmuLight2 from "@/assets/projects/jh-pmu-light-2.jpg?webp";
+import jhPmuLight3 from "@/assets/projects/jh-pmu-light-3.jpg?webp";
 // MatchPoint project assets
 import MP1 from "@/assets/projects/MP_1.webp";
 import MP2 from "@/assets/projects/MP_2.webp";
@@ -707,6 +723,211 @@ const ProjectDetail = () => {
           </div>
         </section>
 
+      )}
+
+      {/* JH PMU Academy Project Content (same structure as MR90) */}
+      {project.id === "jh-pmu-academy" && (
+        <section className="py-16 sm:py-24">
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mb-8 sm:mb-12">
+              About project
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground mb-6 sm:mb-8">
+              The client needed an existing space organised around two activities that belong together: permanent makeup (PMU), the main service, and an academy that takes place in the same room, so students can see the practical side of the work. The brief also called for plenty of mirrors and a spot for photographing finished work, with the photo equipment left out as part of the interior rather than packed away.
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              Nails, a secondary service that needs little room, is kept apart from the PMU studio. A reception desk and a comfortable waiting area welcome clients. The space is divided into seven zones connected by subtle signage, and a glass wall and door separate the main studio and academy from the rest of the salon: a physical barrier that still keeps the salon open, visually connected and full of natural light.
+            </p>
+          </div>
+
+          {/* Floor Plan Image */}
+          <div className="mt-16 sm:mt-24 max-w-container mx-auto px-4 sm:px-6">
+            <img
+              src={jhPmuFloorplan}
+              alt="Floor plan with seven zones: academy, PMU studio, storage, reception and waiting area, entrance, nails and facial treatments"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Moodboard */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Moodboard
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6">
+            <img
+              src={jhPmuMoodboard}
+              alt="Project moodboard"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Values & Concept */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Values & Concept
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground mb-6 sm:mb-8">
+              The concept is a modern style shaped by warm and cool tones, natural materials and a sense of clean, open space. Contrasting details and a close visual link to the brand, its logo and its vision, carry the message of the studio: a professional approach, expert education, aesthetics as the core of the craft, and care for every detail.
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The atmosphere is calm, airy and fresh. The focus is on each person's natural beauty, and the space lets clients feel just as natural and at ease. Concrete, olive trees, white textiles, black metal details, arched mirrors, warm backlighting and glass make up the material palette.
+            </p>
+          </div>
+
+          {/* Render Images */}
+          <div className="mt-16 sm:mt-24 max-w-container mx-auto px-4 sm:px-6 space-y-8 sm:space-y-12">
+            <img
+              src={jhPmuRender1}
+              alt="Reception and waiting area with a curved sofa, the nails desk and backlit posters on a concrete wall"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuRender2}
+              alt="Wider view of the reception, with the nails zone and the glass wall of the academy on the left"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Reception & Nails */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Reception & Nails
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The reception desk sits next to a soft, curved sofa where clients can rest and wait. The nails zone is small by nature, so instead of being closed off and isolated, it stays part of the open space.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <img
+              src={jhPmuReception1}
+              alt="Waiting area with a curved sofa and stone side tables beside the nails desk"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuReception2}
+              alt="Nails desk under backlit posters, with the NAILS sign on the wall beside it"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Academy */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Academy
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              In the academy, a large table and a wall-mounted TV offer everything needed for the theoretical part of the training.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <img
+              src={jhPmuAcademy1}
+              alt="Academy table in front of a dark wall with the illuminated JH PMU Academy logo"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuAcademy2}
+              alt="Academy table with a wall-mounted TV, an olive tree and backlit arched mirrors behind"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* PMU Studio */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            PMU Studio
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The PMU studio is where the work with clients happens and where the practical part of the training is shown.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <img
+              src={jhPmuStudio1}
+              alt="PMU treatment chair by the window, behind a sheer white curtain"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuStudio2}
+              alt="Backlit arched mirrors and a photo umbrella that stays out as part of the interior"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Details */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Details
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The details come through contrasting elements and subtle signage, which also acts as a thread that ties the space to the brand.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <img
+              src={jhPmuDetails1}
+              alt="NAILS sign on a white wall next to the nails desk"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuDetails2}
+              alt="ACADEMY PMU lettering on the glass wall between the reception and the academy"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Light */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Light
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground mb-6 sm:mb-8">
+              The salon relies on a generous amount of light in two layers. The primary lighting has to provide plenty of light for working with clients and students.
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The secondary lighting is warm and ambient. Placed behind the posters and mirrors, it highlights them and adds a second, softer layer of light to the space.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <img
+              src={jhPmuLight1}
+              alt="Warm backlighting behind the posters in the waiting area"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuLight2}
+              alt="Daylight through sheer curtains in the PMU studio"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={jhPmuLight3}
+              alt="View across the salon towards the window, with ceiling lights and daylight"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Closing Text */}
+          <div className="mt-16 sm:mt-24 max-w-[800px] mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              Developed in close collaboration with the client, the result is a functional space that reflects the brand's values, highlights natural beauty and supports a professional approach.
+            </p>
+          </div>
+        </section>
       )}
 
       {/* MatchPoint Project Content */}
