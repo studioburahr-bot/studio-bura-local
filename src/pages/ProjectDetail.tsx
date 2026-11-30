@@ -66,6 +66,19 @@ import jhPmuDetails2 from "@/assets/projects/jh-pmu-details-2.jpg?webp";
 import jhPmuLight1 from "@/assets/projects/jh-pmu-light-1.jpg?webp";
 import jhPmuLight2 from "@/assets/projects/jh-pmu-light-2.jpg?webp";
 import jhPmuLight3 from "@/assets/projects/jh-pmu-light-3.jpg?webp";
+
+import kansoFloorplan from "@/assets/projects/kanso-floorplan.png?webp";
+import kansoMoodboard from "@/assets/projects/kanso-moodboard.webp";
+import kansoAxo1 from "@/assets/projects/kanso-axo-1.webp";
+import kansoAxo2 from "@/assets/projects/kanso-axo-2.webp";
+import kansoKitchen1 from "@/assets/projects/kanso-kitchen-1.jpg?webp";
+import kansoKitchen2 from "@/assets/projects/kanso-kitchen-2.jpg?webp";
+import kansoLiving1 from "@/assets/projects/kanso-living-1.jpg?webp";
+import kansoLiving2 from "@/assets/projects/kanso-living-2.jpg?webp";
+import kansoLiving3 from "@/assets/projects/kanso-living-3.jpg?webp";
+import kansoEvening from "@/assets/projects/kanso-evening.jpg?webp";
+import kansoBathroom1 from "@/assets/projects/kanso-bathroom-1.jpg?webp";
+import kansoBathroom2 from "@/assets/projects/kanso-bathroom-2.jpg?webp";
 // MatchPoint project assets
 import MP1 from "@/assets/projects/MP_1.webp";
 import MP2 from "@/assets/projects/MP_2.webp";
@@ -926,6 +939,151 @@ const ProjectDetail = () => {
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               Developed in close collaboration with the client, the result is a functional space that reflects the brand's values, highlights natural beauty and supports a professional approach.
             </p>
+          </div>
+        </section>
+      )}
+
+      {/* Kanso Project Content (shorter version of the MR90 structure) */}
+      {project.id === "kanso" && (
+        <section className="py-16 sm:py-24">
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mb-8 sm:mb-12">
+              About project
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground mb-6 sm:mb-8">
+              The design covers an open-plan space that brings together the living room, kitchen and dining area, 25.5 m² in total, along with a 5.05 m² bathroom.
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The space faces west and south, which makes the most of the daylight and the large glazed surfaces.
+            </p>
+          </div>
+
+          {/* Floor Plan Image */}
+          <div className="mt-16 sm:mt-24 max-w-container mx-auto px-4 sm:px-6">
+            <img
+              src={kansoFloorplan}
+              alt="Floor plan of the apartment with the open living room, kitchen and dining area, and the bathroom"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Moodboard */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Moodboard
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6">
+            <img
+              src={kansoMoodboard}
+              alt="Project moodboard"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* 3D model */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            3D model
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-center">
+            <img
+              src={kansoAxo1}
+              alt="Cutaway 3D view of the apartment from the living room side"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={kansoAxo2}
+              alt="Cutaway 3D view of the apartment from the kitchen side"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Kitchen & Dining */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Kitchen & Dining
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              Tall storage units hold the built-in oven, microwave and fridge, while the lower units take the dishwasher, waste bins, drawers and shelves. A peninsula at worktop height with four counter stools doubles as the dining table, lit by track lighting above.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <img
+              src={kansoKitchen1}
+              alt="Kitchen with tall white units, light oak cabinets and the peninsula with counter stools"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={kansoKitchen2}
+              alt="Dining end of the peninsula by the window, set for four"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Living Room */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Living Room
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The living room is furnished with a corner sofa, a low TV bench, a coffee table and a rug on oak parquet, with ceiling, wall and table lamps layering the light.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <img
+              src={kansoLiving1}
+              alt="Living room with a corner sofa, round coffee table and framed art"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={kansoLiving2}
+              alt="Living room corner with a black three-arm ceiling lamp and a wall lamp"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={kansoLiving3}
+              alt="Low oak TV bench under a wall-mounted TV"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+          <div className="mt-8 sm:mt-12 max-w-container mx-auto px-4 sm:px-6">
+            <img
+              src={kansoEvening}
+              alt="Living room in the evening, lit by the table and wall lamps"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Bathroom */}
+          <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground mt-16 sm:mt-24 mb-8 sm:mb-12 text-center">
+            Bathroom
+          </h2>
+          <div className="max-w-container mx-auto px-4 sm:px-6 text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              The bathroom has a walk-in shower with a glass screen, a washbasin with a vanity unit, a WC with a concealed cistern and a built-in cabinet for the washing machine, finished in ceramic floor and wall tiles.
+            </p>
+          </div>
+          <div className="mt-12 sm:mt-16 max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <img
+              src={kansoBathroom1}
+              alt="Bathroom with an oak vanity, oval mirror and black towel radiator"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <img
+              src={kansoBathroom2}
+              alt="View into the walk-in shower past the vanity"
+              className="w-full h-auto"
+              loading="lazy"
+            />
           </div>
         </section>
       )}

@@ -1,6 +1,7 @@
 import cho7Main from "@/assets/projects/cho7-main.png?webp";
 import mr90Main from "@/assets/projects/mr90-main.png?webp";
 import jhPmuMain from "@/assets/projects/jh-pmu-main.jpg?webp";
+import kansoMain from "@/assets/projects/kanso-main.jpg?webp";
 import matchpointMain from "@/assets/projects/matchpoint-main.png?webp";
 import Risk_Dash_main from "@/assets/projects/Risk_Dash_main.webp";
 import NordicPaws_main from "@/assets/projects/NordicPaws_main.webp";
@@ -499,6 +500,23 @@ export const projects: Project[] = [
       { label: "Project", value: "2026" },
       { label: "Type", value: "Commercial project / beauty salon" },
     ],
+    gallery: [],
+  },
+  {
+    id: "kanso",
+    title: "Kanso",
+    subtitle: "Conceptual interior design of a residential space",
+    category: "Interior design",
+    collection: "interior",
+    project: "2025",
+    image: kansoMain,
+    seoDescription:
+      "Apartment interior concept: an open-plan living room, kitchen and dining area with a peninsula, warm wood and soft neutrals, and a walk-in shower bathroom.",
+    info: [
+      { label: "Project", value: "2025" },
+      { label: "Type", value: "Private apartment" },
+    ],
+    tagline: "Kanso - simplicity - the Japanese principle of leaving out the unnecessary",
     gallery: [],
   },
   {
