@@ -368,14 +368,14 @@ const ProjectDetail = () => {
       {project.id === "e-commerce-design-system" && (
         <section className="-mt-8 sm:-mt-12">
           <div className="max-w-container mx-auto px-4 sm:px-6">
-            <img src={NordicPaws_1} className="w-full h-auto" />
-            <img src={NordicPaws_2} className="w-full h-auto" />
+            <img src={NordicPaws_1} alt={project.imageAlts?.NordicPaws_1 ?? ""} className="w-full h-auto" />
+            <img src={NordicPaws_2} alt={project.imageAlts?.NordicPaws_2 ?? ""} className="w-full h-auto" />
             {/* Conversion section image. The Subscribe & save card in it is covered by the working demo,
                 placed in % of the image (2000 x 3259) so it stays on the static card at every width:
                 the card sits at x 898-1469, y 568 in the image; the demo's 740-wide frame is scaled so its
                 659-wide card matches (572 / 659), which puts the frame's corner at 863, 474 and makes it 642 wide. */}
             <div className="relative">
-              <img src={NordicPaws_3} className="w-full h-auto" />
+              <img src={NordicPaws_3} alt={project.imageAlts?.NordicPaws_3 ?? ""} className="w-full h-auto" />
               {/* White patch over the static card (x 892-1475, y 562-868: its box plus 6px), so rounding
                   at small widths can't let a hairline of it show past the demo's edge */}
               <div
@@ -389,7 +389,7 @@ const ProjectDetail = () => {
                 style={{ left: "43.164%", top: "14.552%", width: "32.116%" }}
               />
             </div>
-            <img src={NordicPaws_4} className="w-full h-auto" />
+            <img src={NordicPaws_4} alt={project.imageAlts?.NordicPaws_4 ?? ""} className="w-full h-auto" />
             {project.prototype && (
               <FigmaEmbed
                 src={project.prototype.src}
@@ -1364,13 +1364,13 @@ const ProjectDetail = () => {
             <div className="w-full max-w-[2000px] bg-[#E0E0E0] py-16 flex justify-center">
               <Eyes />
             </div>
-      <img src={yolks_01} className="w-full h-auto" />
-      <img src={yolks_02} className="w-full h-auto" />
-      <img src={yolks_03} className="w-full h-auto" />
-      <img src={yolks_04} className="w-full h-auto" />
-      <img src={yolks_05} className="w-full h-auto" />
-      <img src={yolks_06} className="w-full h-auto" />
-      <img src={yolks_07} className="w-full h-auto" />
+      <img src={yolks_01} alt={project.imageAlts?.Yolks_01 ?? ""} className="w-full h-auto" />
+      <img src={yolks_02} alt={project.imageAlts?.Yolks_02 ?? ""} className="w-full h-auto" />
+      <img src={yolks_03} alt={project.imageAlts?.Yolks_03 ?? ""} className="w-full h-auto" />
+      <img src={yolks_04} alt={project.imageAlts?.Yolks_04 ?? ""} className="w-full h-auto" />
+      <img src={yolks_05} alt={project.imageAlts?.Yolks_05 ?? ""} className="w-full h-auto" />
+      <img src={yolks_06} alt={project.imageAlts?.Yolks_06 ?? ""} className="w-full h-auto" />
+      <img src={yolks_07} alt={project.imageAlts?.Yolks_07 ?? ""} className="w-full h-auto" />
     </div>
   </section>
 )}

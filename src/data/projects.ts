@@ -47,6 +47,9 @@ export interface Project {
   info: ProjectInfo[];
   tagline?: string;
   gallery: string[];
+  // Alt text for the full-width case study images that aren't coded sections yet, keyed by the
+  // image file's name without its extension ("Yolks_01"). ProjectDetail.tsx reads it.
+  imageAlts?: Record<string, string>;
   prototype?: {
     src: string;
     title: string;
@@ -414,17 +417,27 @@ export const projects: Project[] = [
     subtitle: "E-commerce design system",
     category: "B2C product design",
     collection: "digital",
-    project: "Nordic Paws · Client work",
+    project: "Nordic Paws · Concept redesign",
     image: NordicPaws_main,
     thumbnail: ecommerceThumb,
     thumbnailAlt: "Pet food online shop on a laptop with product recommendation cards, and a product page on a phone",
     seoDescription:
       "Design task concept: an e-commerce design system and responsive shop for a fictional pet food brand, for desktop and mobile.",
     info: [
-      { label: "Project", value: "Nordic Paws · Client work" },
+      { label: "Project", value: "Nordic Paws · Concept redesign" },
       { label: "Type", value: "Responsive web" },
     ],
     gallery: [],
+    imageAlts: {
+      NordicPaws_1:
+        "E-commerce design system intro: a concept redesign of a premium pet-food shop, focused on the product detail page. Role: research and strategy, UX/UI, design system, responsive design. Four buying insights, each turned into a design hypothesis: owners buy with emotion and justify with reason, premium pricing raises perceived risk, transparency lowers cognitive load, and Scandinavian audiences trust quiet confidence.",
+      NordicPaws_2:
+        "Visual direction (warm product photography, deep green palette, clean typography) and the component library: primary, secondary and tertiary buttons in every state, input fields with helper and error states, checkboxes and radio buttons, navigation icons, labels, ratings and availability badges.",
+      NordicPaws_3:
+        "Conversion features and the metric each is designed to move: subscribe and save for recurring revenue, buy-together bundles for average order value, size and flavour variants for fewer drop-offs, and trust cues such as customer reviews against cart abandonment. A concept project, so these are hypotheses, not live data.",
+      NordicPaws_4:
+        "Responsive product page for Salmon Delight on desktop and mobile. The page is designed mobile-first and reflows rather than shrinks: the product story collapses into accordions and the path to Buy now stays clear on any screen.",
+    },
     prototype: {
       src: "https://embed.figma.com/proto/J9icfPMBsmmUjowFwNm00y/NP_TT_Dora_Ernoic?page-id=24842%3A12164&node-id=28748-10457&starting-point-node-id=28748%3A10457&embed-host=share&hide-ui=1&hotspot-hints=false&scaling=fit-width&content-scaling=fixed&footer=false&device-frame=false",
       title: "Nordic Paws – interactive prototype",
@@ -451,6 +464,22 @@ export const projects: Project[] = [
     ],
     tagline: "Neurodesign | Child development | Activity guidance",
     gallery: [],
+    imageAlts: {
+      Yolks_01:
+        "YOLKS intro: a concept web app that helps parents find play that fits their child and learn what works over time. It doesn’t diagnose, label or replace professionals. Below, the dashboard on a laptop and the problem: parenting apps became one more thing to feel guilty about, and YOLKS sits in the gap between generic advice and a parent’s real context.",
+      Yolks_02:
+        "Research with 46 parents (questionnaire in 2023, 10 conversations in 2025), children mostly aged 4 to 10. Four findings: energy doesn’t keep a schedule, what works is known but not kept, generic ideas are everywhere, and play fills the space that’s left. Reviews of five kids-activity apps grouped into four complaints: recommendations don’t match the real child, activities feel like chores, too much content creates pressure, and there isn’t enough control or context. A Venn diagram shows where the interviews and the reviews overlap.",
+      Yolks_03:
+        "What the research changed: no chatbot in the MVP; the effort went into remembering what worked and explaining every insight. The approach: fewer, smarter suggestions in a small loop of onboarding, one suggestion for today, the activity, a quick reflection and gentle patterns over time. Onboarding summary screen on a laptop: “You’re all set.”",
+      Yolks_04:
+        "Key decision: personalisation starts before the first suggestion. Five short onboarding steps in everyday language, each skippable: what would help most right now, which activities the child naturally seeks out, the child’s age, what play looks like at home (time, space, materials), and an optional last step.",
+      Yolks_05:
+        "Key decision: one clear suggestion, not a library. The dashboard shows today’s focus and one suggested activity, with zone buttons for Active, Calm and Overwhelmed. Key decision: the product stays honest when it has no data, showing a calm “not ready yet” state instead of invented insights.",
+      Yolks_06:
+        "Key decision: feedback that observes, never grades. After an activity a two-tap “How did that one land?” sheet asks if it worked, and everything is optional. Key decision: every insight explains itself. Pattern cards answer “Why am I seeing this?” in plain language and say they are not fixed rules about the child.",
+      Yolks_07:
+        "The logic behind the loop: the child’s zone drives today’s focus and the suggested activity, while patterns are a separate long-term layer. Validation plan: a usability test with five parents. A proposed measurement framework, not results: activation, engagement, value and trust guardrails; YOLKS should not optimise for screen time. What I’d do differently: keep raw responses, ask more about the moment of choosing, and test with five parents.",
+    },
   },
   {
     id: "matchpoint",
