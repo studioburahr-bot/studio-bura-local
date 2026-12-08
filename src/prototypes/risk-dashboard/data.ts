@@ -110,7 +110,7 @@ export const steps: ChainStep[] = [
       confirmation: "Supplier confirmed",
     },
     when: { label: "In 3 days", date: "Jun 16" },
-    owner: "Sign supplier",
+    owner: "Graphics",
   },
 ];
 

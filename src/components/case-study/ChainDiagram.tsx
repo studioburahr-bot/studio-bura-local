@@ -9,17 +9,19 @@ import type { ChainDiagramContent, StepCard as StepCardContent } from "./types";
 // The risk triage dependency chain, coded. Figma's diagram is an 8pt layout scaled by 1.352; every
 // value here is that layout rounded to the spacing scale, with the card text at the diagram text style.
 //
-// Row (fixed widths, left-aligned, 1072px): step 160 | connector 56 | step | connector | step |
-// gate 128 | lifted step over its slot 160 | 64 | add slot 128. Cards are 80 tall.
-// It fits from a 1120px viewport up (1072 + the 24px gutters). Where it doesn't, the row and its notes scroll sideways inside their own
+// Row (fixed widths, left-aligned, 1144px): step 144 | connector 40 | step | connector | step |
+// gate 128 | lifted step over its slot 144 | connector | step | 64 | add slot 112. Cards are 80 tall.
+// Narrower than Figma's 160px cards and 56px connectors so the five placed steps fit a 1280 screen.
+// The gate stays 128: its pill is 120 wide and sits below the centre line, level with the cards.
+// It fits from a 1192px viewport up (1144 + the 24px gutters). Where it doesn't, the row and its notes scroll sideways inside their own
 // container (scroll-snap on the cards); the cards keep their size, so the next one shows partly at the
 // edge. The container bleeds into the page gutters so cards scroll to the screen edge.
 // Notes hang off the element they describe, with 1px leader lines (line colour, aria-hidden):
 // above the first connector, below the second step, below the gate (a DecisionNote).
 
 // A step: title (bold, surface) over owner (surface-muted), 4px apart, 8px padding; optional mono tag
-// 12px below the owner. Text wraps inside the card: in a 160px card "Carpentry / Graphics team" takes
-// two lines, which still fit the 80px height (8 + 16 + 4 + 32 + 8 = 68).
+// 12px below the owner. Text wraps inside the card: a two-line owner in a 144px card still fits the
+// 80px height (8 + 16 + 4 + 32 + 8 = 68).
 const StepCard = ({ step, className, style }: { step: StepCardContent; className?: string; style?: CSSProperties }) => (
   <div
     className={cn("flex flex-col gap-1 rounded bg-project-accent p-2 text-diagram", className)}
@@ -35,9 +37,9 @@ const StepCard = ({ step, className, style }: { step: StepCardContent; className
   </div>
 );
 
-// Solid connector between two steps: 56px gap, 40px line at the cards' centre line.
+// Solid connector between two steps: 40px gap, 24px line at the cards' centre line.
 const Connector = ({ children }: { children?: ReactNode }) => (
-  <div aria-hidden="true" className="relative h-20 w-14 shrink-0">
+  <div aria-hidden="true" className="relative h-20 w-10 shrink-0">
     <div className="absolute inset-x-2 top-1/2 h-px bg-ink-muted" />
     {children}
   </div>
@@ -71,23 +73,23 @@ const ChainDiagram = ({ chain, lift = { x: "24px", y: "-48px", tilt: "-1.7deg" }
               <RichLines lines={chain.dependencyNote} />
             </p>
             <div className="mt-16 flex items-start">
-              <StepCard step={first} className="h-20 w-40 shrink-0 snap-start" />
+              <StepCard step={first} className="h-20 w-36 shrink-0 snap-start" />
               <Connector>
                 {/* Leader from the note above: the full 64px gap, from its text to the top of the row */}
                 <div className="absolute -top-16 left-1/2 h-16 w-px bg-line" />
               </Connector>
-              <div className="flex w-40 shrink-0 snap-start flex-col">
+              <div className="flex w-36 shrink-0 snap-start flex-col">
                 <StepCard step={second} className="h-20" />
                 <LeaderDown />
-                {/* Starts under the connector's centre, 28px left of the card */}
-                <p className="-ml-7 mt-3 w-max text-annotation text-ink-muted">
+                {/* Starts under the connector's centre, 20px left of the card */}
+                <p className="-ml-5 mt-3 w-max text-annotation text-ink-muted">
                   <RichLines lines={chain.ownerNote} />
                 </p>
               </div>
               {rest.map((step) => (
                 <div key={step.title} className="flex shrink-0 items-start">
                   <Connector />
-                  <StepCard step={step} className="h-20 w-40 shrink-0 snap-start" />
+                  <StepCard step={step} className="h-20 w-36 shrink-0 snap-start" />
                 </div>
               ))}
               {/* Time gate: dashed line across a 128px gap, the pill 20px under the centre line,
@@ -104,7 +106,7 @@ const ChainDiagram = ({ chain, lift = { x: "24px", y: "-48px", tilt: "-1.7deg" }
               </div>
               {/* The lifted step over its empty slot */}
               <div
-                className="relative h-20 w-40 shrink-0 snap-start"
+                className="relative h-20 w-36 shrink-0 snap-start"
                 style={{ "--lift-x": lift.x, "--lift-y": lift.y, "--tilt": lift.tilt } as CSSProperties}
               >
                 <div aria-hidden="true" className="absolute inset-0 rounded bg-surface-muted" />
@@ -113,7 +115,13 @@ const ChainDiagram = ({ chain, lift = { x: "24px", y: "-48px", tilt: "-1.7deg" }
                   className="absolute inset-0 translate-x-[--lift-x] translate-y-[--lift-y] rotate-[--tilt] shadow-md"
                 />
               </div>
-              <p className="ml-16 h-20 w-32 shrink-0 snap-start rounded border border-dashed border-project-accent px-4 py-2 text-diagram text-ink-muted">
+              {chain.laterSteps.map((step) => (
+                <div key={step.title} className="flex shrink-0 items-start">
+                  <Connector />
+                  <StepCard step={step} className="h-20 w-36 shrink-0 snap-start" />
+                </div>
+              ))}
+              <p className="ml-16 h-20 w-28 shrink-0 snap-start rounded border border-dashed border-project-accent px-4 py-2 text-diagram text-ink-muted">
                 {chain.addStep}
               </p>
             </div>

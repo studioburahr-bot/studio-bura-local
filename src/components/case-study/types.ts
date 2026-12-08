@@ -66,6 +66,8 @@ export interface ChainDiagramContent {
   gateDecision: DecisionRow[];
   // The step lifted above its empty slot, after the gate.
   liftedStep: StepCard;
+  // Placed steps after the lifted one, in order, each joined to the one before by a connector.
+  laterSteps: StepCard[];
   addStep: string;
   unplaced: {
     label: string;

@@ -202,7 +202,7 @@ export const projects: Project[] = [
         steps: [
           { title: "Clear-out", owner: "Facilities" },
           { title: "Wall", owner: "Carpentry" },
-          { title: "Paint / Graphics", owner: "Carpentry / Graphics team" },
+          { title: "Paint", owner: "Carpentry" },
         ],
         dependencyNote: ["Dependency, not a checklist item.", "One step can’t start until the one before it clears."],
         ownerNote: ["Owner is a position, not a person.", "Whoever’s on that shift picks it up."],
@@ -220,6 +220,7 @@ export const projects: Project[] = [
           },
         ],
         liftedStep: { title: "Racking", owner: "Sales / Floor" },
+        laterSteps: [{ title: "Signage", owner: "Graphics" }],
         addStep: "+ Add step",
         unplaced: {
           label: "Unplaced",
