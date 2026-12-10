@@ -397,9 +397,19 @@ const ProjectDetail = () => {
             {/* Developer handoff: a coded intro over two spec images. The page's other sections are images
                 with their heading baked in, 9.25% in from the edge (185 of 2000) and 4% down (80 of 2000);
                 the intro takes the same percentages (percent padding follows the width), so it lines up with
-                them at every width. The images stack flush, like the others; their own white margins space them. */}
+                them at every width. The images stack flush, like the others; their own white margins space them.
+                Text size follows the images too: their headings are 40px and body text 24px at 2000px wide, so the
+                h2 is 2% and the body 1.2% of the column (cqw of the wrapper, which is exactly the images' width),
+                with floors of 22px and 15px for small screens. Line heights 1.2 and 1.5. The label stays as it is. */}
             {project.handoff && (
-              <CapabilityIntro intro={project.handoff} className="pl-[9.25%] pt-[4%]" />
+              <div className="[container-type:inline-size]">
+                <CapabilityIntro
+                  intro={project.handoff}
+                  className="pl-[9.25%] pt-[4%]"
+                  headingClassName="text-[length:max(22px,2cqw)] leading-[1.2]"
+                  bodyClassName="text-[length:max(15px,1.2cqw)] leading-normal"
+                />
+              </div>
             )}
             <img
               src={NordicPaws_handoff_anatomy}
