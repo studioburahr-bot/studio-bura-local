@@ -47,6 +47,9 @@ export default {
         },
         // Thin decorative lines (annotation leader lines).
         line: "hsl(var(--line))",
+        // The AI chain motion (AiChainMotion): risk = the at-risk flag and ring, error = a wrong draft step.
+        risk: "hsl(var(--risk))",
+        error: "hsl(var(--error))",
         "project-accent": {
           DEFAULT: "hsl(var(--project-accent))",
           strong: "hsl(var(--project-accent-strong))",

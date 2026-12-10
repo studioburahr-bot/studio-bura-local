@@ -21,6 +21,7 @@ import BoardBlock from "@/components/case-study/BoardBlock";
 import FloorFlow from "@/components/case-study/FloorFlow";
 import AiPanel from "@/components/case-study/AiPanel";
 import DecisionBlock from "@/components/case-study/DecisionBlock";
+import AiChainSection from "@/components/case-study/AiChainSection";
 import OutcomesSection from "@/components/case-study/OutcomesSection";
 import ForkliftAnimation from "@/components/ForkliftAnimation";
 import SubscribeSaveDemo from "@/components/SubscribeSaveDemo";
@@ -355,9 +356,11 @@ const ProjectDetail = () => {
                 </Link>
               </div>
             </div>
-            {/* Closing section: one section gap under the recording block (which has no margin of its own).
+            {/* Last stack: "How I used AI" and the closing section, one section gap under the recording block
+                (which has no margin of its own) and one between them.
                 No padding below: the page's shared blank space sets the gap to the footer. */}
-            <div className="pt-16 md:pt-32">
+            <div className="flex flex-col gap-16 pt-16 md:gap-32 md:pt-32">
+              <AiChainSection content={project.caseStudy.aiChain} chain={project.caseStudy.chain} />
               <OutcomesSection outcomes={project.caseStudy.outcomes} overlay={overlays?.dash5} />
             </div>
           </div>

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import SectionGrid from "./SectionGrid";
 import SectionLabel from "./SectionLabel";
 import DecisionNote from "./DecisionNote";
+import { GATE_PILL } from "./chain-sizes";
 import { RichLines } from "./RichText";
 import type { ChainDiagramContent, StepCard as StepCardContent } from "./types";
 
@@ -19,16 +20,28 @@ import type { ChainDiagramContent, StepCard as StepCardContent } from "./types";
 // Notes hang off the element they describe, with 1px leader lines (line colour, aria-hidden):
 // above the first connector, below the second step, below the gate (a DecisionNote).
 
+// The row's sizes are in chain-sizes.ts (CHAIN_SIZES); keep the classes here in step with them.
+
 // A step: title (bold, surface) over owner (surface-muted), 4px apart, 8px padding; optional mono tag
 // 12px below the owner. Text wraps inside the card: a two-line owner in a 144px card still fits the
-// 80px height (8 + 16 + 4 + 32 + 8 = 68).
-const StepCard = ({ step, className, style }: { step: StepCardContent; className?: string; style?: CSSProperties }) => (
+// 80px height (8 + 16 + 4 + 32 + 8 = 68). `owner` replaces the owner line (AiChainMotion swaps it).
+export const StepCard = ({
+  step,
+  className,
+  style,
+  owner,
+}: {
+  step: StepCardContent;
+  className?: string;
+  style?: CSSProperties;
+  owner?: ReactNode;
+}) => (
   <div
     className={cn("flex flex-col gap-1 rounded bg-project-accent p-2 text-diagram", className)}
     style={style}
   >
     <p className="font-bold text-surface">{step.title}</p>
-    <p className="text-surface-muted">{step.owner}</p>
+    {owner ?? <p className="text-surface-muted">{step.owner}</p>}
     {step.tag && (
       <p className="mt-2 self-start rounded border border-surface-muted px-1.5 py-1 font-mono text-diagram-mono text-surface-muted">
         {step.tag}
@@ -38,7 +51,7 @@ const StepCard = ({ step, className, style }: { step: StepCardContent; className
 );
 
 // Solid connector between two steps: 40px gap, 24px line at the cards' centre line.
-const Connector = ({ children }: { children?: ReactNode }) => (
+export const Connector = ({ children }: { children?: ReactNode }) => (
   <div aria-hidden="true" className="relative h-20 w-10 shrink-0">
     <div className="absolute inset-x-2 top-1/2 h-px bg-ink-muted" />
     {children}
@@ -97,7 +110,7 @@ const ChainDiagram = ({ chain, lift = { x: "24px", y: "-48px", tilt: "-1.7deg" }
               <div className="flex w-32 shrink-0 flex-col">
                 <div className="relative h-20">
                   <div aria-hidden="true" className="absolute inset-x-1 top-1/2 border-t border-dashed border-ink-muted" />
-                  <p className="absolute left-1/2 top-1/2 mt-5 -translate-x-1/2 whitespace-nowrap rounded border border-project-accent bg-surface px-5 py-2 font-mono text-diagram-mono text-ink-muted">
+                  <p className={cn("absolute left-1/2 top-1/2 mt-5 -translate-x-1/2 whitespace-nowrap px-5 py-2", GATE_PILL)}>
                     {chain.gate}
                   </p>
                 </div>

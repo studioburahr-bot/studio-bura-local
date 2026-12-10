@@ -386,6 +386,47 @@ export const projects: Project[] = [
           },
         ],
       },
+      aiChain: {
+        label: "How I used AI",
+        heading: "AI drafted fast. The chain had to stay real.",
+        intro: [
+          [
+            "I used Claude for synthesis and structure, and Lovable for the coded prototype. Its first draft of the build chain looked logical. Four things in it don’t happen on a real build.",
+          ],
+        ],
+        status: { draft: "AI draft", fixing: "Fix {n} of {total}", done: "Corrected" },
+        draftLabel: "AI draft",
+        fixedLabel: "Fixed",
+        draftPaintOwner: "Assembly team",
+        dryingStep: { title: "Paint drying", owner: "Confirm when done" },
+        flag: { draft: "Flagged · due today", fixed: "At risk · holds 2 steps" },
+        fixes: [
+          { draft: "Paint owned by the Assembly team", fixed: "Paint is Carpentry. Assembly is a different crew." },
+          { draft: "Paint drying as a step someone confirms", fixed: "A time gate, not a task. Nobody works the dry time." },
+          { draft: "Racking branches straight off Paint", fixed: "Racking waits until the paint is dry." },
+          { draft: "Signage flagged because it’s late", fixed: "Paint flagged: it holds up every step after it." },
+        ],
+        chainLabel: "The corrected build chain",
+        caption: "Reconstructed from the AI’s early drafts of the chain.",
+        columns: [
+          {
+            label: "Where it helped",
+            items: [
+              "Turned my own notes from real builds into draft personas and user journeys, which sped up mapping who sits where in the chain.",
+              "Compared several build situations I described and surfaced the problem they all shared: nobody can tell which slip will cost the launch.",
+              "Rebuilt the prototype minutes after each decision, so I could judge it on screen, not in my head.",
+            ],
+          },
+          {
+            label: "How I kept it on track",
+            items: [
+              "Wrote the brief and a project .md file before anything else, so every session came back to them, even when I drifted.",
+              "Defined the terminology once and held it to it.",
+              "Found the pain points myself before asking it, and walked it through real scenarios step by step, including details too obvious for me to mention.",
+            ],
+          },
+        ],
+      },
       // Line breaks in the headings and the statement apply from xl only; below that the text wraps.
       outcomes: {
         label: "What it’s designed to change",

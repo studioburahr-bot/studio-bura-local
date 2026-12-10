@@ -146,6 +146,36 @@ export interface OutcomesContent {
   disclaimer: string;
 }
 
+// One correction in the AI chain motion: what the AI drafted, and what it became.
+export interface AiChainFix {
+  draft: string;
+  fixed: string;
+}
+
+// The "How I used AI" section (AiChainSection): label, h2 and intro, the chain motion (AiChainMotion),
+// its caption, then two labelled lists. The motion's cards reuse the chain's own steps (ChainDiagramContent).
+export interface AiChainContent {
+  label: string;
+  heading: string;
+  intro: RichParagraph[];
+  // Status chip: before the fixes, during them ("{n}" and "{total}" are filled in), after them.
+  status: { draft: string; fixing: string; done: string };
+  // Callout row labels, in sentence case (shown in capitals).
+  draftLabel: string;
+  fixedLabel: string;
+  // The draft's mistakes on the cards: Paint's owner (fix 1), the drying step (fix 2), and the risk
+  // flag before fix 4 and after it.
+  draftPaintOwner: string;
+  dryingStep: StepCard;
+  flag: { draft: string; fixed: string };
+  // In order: Paint's owner, the drying step, Racking's branch, the flag. The motion has exactly four.
+  fixes: [AiChainFix, AiChainFix, AiChainFix, AiChainFix];
+  // Accessible name of the chain's scroll region on small screens.
+  chainLabel: string;
+  caption: string;
+  columns: { label: string; items: string[] }[];
+}
+
 export interface CaseStudyContent {
   // Project accent colours as HSL channels ("218 75.6% 46.7%"), set as --project-accent and
   // --project-accent-strong on the case study's page wrapper.
@@ -178,5 +208,6 @@ export interface CaseStudyContent {
   aiPanel: AiPanelRow[];
   decideIntro: CapabilityIntroContent;
   decide: DecisionBlockContent;
+  aiChain: AiChainContent;
   outcomes: OutcomesContent;
 }

@@ -43,6 +43,9 @@ All colors MUST be HSL.
     /* #E2E3E7: 4.5:1 as text on project-accent (#1D5FD1), 4.9:1 behind ink-muted text */
     --surface-muted: 228 9.4% 89.6%;
     --line: 0 0% 65.5%; /* #A7A7A7 */
+    /* The "How I used AI" chain motion: the at-risk flag and ring, and the dashed outline on a wrong draft step */
+    --risk: 17.5 88.3% 40.4%; /* #C2410C */
+    --error: 0 73.7% 41.8%; /* #B91C1C */
     /* Text styles below md; the md block further down sets the desktop values */
     --text-hero: 2.5rem; /* 40 / 48 */
     --text-hero-lh: 3rem;
