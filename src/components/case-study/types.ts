@@ -29,8 +29,9 @@ export interface PersonaContent {
   text: RichLine[];
 }
 
-// An h2 introducing a capability, then paragraphs (CapabilityIntro).
+// An h2 introducing a capability, then paragraphs (CapabilityIntro). Optional small label above the h2.
 export interface CapabilityIntroContent {
+  label?: string;
   heading: string;
   paragraphs: RichParagraph[];
 }

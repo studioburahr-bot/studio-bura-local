@@ -12,7 +12,7 @@ import yolks_main from "@/assets/projects/yolks_main.png";
 import riskTriageThumb from "@/assets/projects/risk-triage-thumb.webp";
 import ecommerceThumb from "@/assets/projects/ecommerce-thumb.webp";
 import parentingThumb from "@/assets/projects/parenting-thumb.webp";
-import type { CaseStudyContent } from "@/components/case-study/types";
+import type { CapabilityIntroContent, CaseStudyContent } from "@/components/case-study/types";
 
 export type ProjectCollection = "digital" | "interior";
 
@@ -50,6 +50,8 @@ export interface Project {
   // Alt text for the full-width case study images that aren't coded sections yet, keyed by the
   // image file's name without its extension ("Yolks_01"). ProjectDetail.tsx reads it.
   imageAlts?: Record<string, string>;
+  // Coded intro for the E-commerce case study's developer handoff images (CapabilityIntro).
+  handoff?: CapabilityIntroContent;
   prototype?: {
     src: string;
     title: string;
@@ -470,6 +472,15 @@ export const projects: Project[] = [
       { label: "Type", value: "Responsive web" },
     ],
     gallery: [],
+    handoff: {
+      label: "Handoff",
+      heading: "From design to developer handoff",
+      paragraphs: [
+        [
+          "Every component ships with a handoff spec: anatomy, states, motion, tokens, responsive rules and accessibility. Preparing this one surfaced eight issues in the Figma source; five are fixed or decided, the rest are next.",
+        ],
+      ],
+    },
     imageAlts: {
       NordicPaws_1:
         "E-commerce design system intro: a concept redesign of a premium pet-food shop, focused on the product detail page. Role: research and strategy, UX/UI, design system, responsive design. Four buying insights, each turned into a design hypothesis: owners buy with emotion and justify with reason, premium pricing raises perceived risk, transparency lowers cognitive load, and Scandinavian audiences trust quiet confidence.",
@@ -477,6 +488,10 @@ export const projects: Project[] = [
         "Visual direction (warm product photography, deep green palette, clean typography) and the component library: primary, secondary and tertiary buttons in every state, input fields with helper and error states, checkboxes and radio buttons, navigation icons, labels, ratings and availability badges.",
       NordicPaws_3:
         "Conversion features and the metric each is designed to move: subscribe and save for recurring revenue, buy-together bundles for average order value, size and flavour variants for fewer drop-offs, and trust cues such as customer reviews against cart abandonment. A concept project, so these are hypotheses, not live data.",
+      NordicPaws_handoff_anatomy:
+        "Handoff spec, anatomy: the purchase options card with eight numbered parts: radio, option title, tooltip, price, benefits, delivery frequency, next delivery and the one-time purchase option, each with a short spec.",
+      NordicPaws_handoff_states_motion:
+        "Handoff spec, states and motion: one-time purchase selected on page load, subscribe expands the card, hover and keyboard focus, saved choices when switching back, an out-of-stock state still to design, and motion timings: card height 300 ms, border and radio 150 ms, details fade 100 ms, and an instant swap for reduced motion.",
       NordicPaws_4:
         "Responsive product page for Salmon Delight on desktop and mobile. The page is designed mobile-first and reflows rather than shrinks: the product story collapses into accordions and the path to Buy now stays clear on any screen.",
     },

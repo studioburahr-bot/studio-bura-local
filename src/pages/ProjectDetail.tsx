@@ -116,6 +116,8 @@ import NordicPaws_1 from "@/assets/projects/NordicPaws_1.webp";
 import NordicPaws_2 from "@/assets/projects/NordicPaws_2.webp";
 import NordicPaws_3 from "@/assets/projects/NordicPaws_3.webp";
 import NordicPaws_4 from "@/assets/projects/NordicPaws_4.webp";
+import NordicPaws_handoff_anatomy from "@/assets/projects/NordicPaws_handoff_anatomy.webp";
+import NordicPaws_handoff_states_motion from "@/assets/projects/NordicPaws_handoff_states_motion.webp";
 // Children's room project assets
 import childrensRoomMain from "@/assets/projects/childrens-room-main.png?webp";
 import childrensRoomZones from "@/assets/projects/childrens-room-zones.jpg?webp";
@@ -392,6 +394,29 @@ const ProjectDetail = () => {
                 style={{ left: "43.164%", top: "14.552%", width: "32.116%" }}
               />
             </div>
+            {/* Developer handoff: a coded intro over two spec images. The page's other sections are images
+                with their heading baked in, 9.25% in from the edge (185 of 2000) and 4% down (80 of 2000);
+                the intro takes the same percentages (percent padding follows the width), so it lines up with
+                them at every width. The images stack flush, like the others; their own white margins space them. */}
+            {project.handoff && (
+              <CapabilityIntro intro={project.handoff} className="pl-[9.25%] pt-[4%]" />
+            )}
+            <img
+              src={NordicPaws_handoff_anatomy}
+              alt={project.imageAlts?.NordicPaws_handoff_anatomy ?? ""}
+              width={2000}
+              height={1757}
+              loading="lazy"
+              className="w-full h-auto"
+            />
+            <img
+              src={NordicPaws_handoff_states_motion}
+              alt={project.imageAlts?.NordicPaws_handoff_states_motion ?? ""}
+              width={2000}
+              height={1852}
+              loading="lazy"
+              className="w-full h-auto"
+            />
             <img src={NordicPaws_4} alt={project.imageAlts?.NordicPaws_4 ?? ""} className="w-full h-auto" />
             {project.prototype && (
               <FigmaEmbed
